@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, Search, X, MessageCircle } from "lucide-react
 import { Button } from "@/components/ui/button";
 import {
   categories,
+  categoryCardImages,
   categoryImages,
   products,
   type CategoryId,
@@ -89,7 +90,7 @@ export function FoodMenu() {
             {categories.map((c, i) => (
               <article className="category-card" key={c.id}>
                 <img
-                  src={categoryImages[c.id]}
+                  src={categoryCardImages[c.id]}
                   alt={c.name}
                   loading="lazy"
                   width={512}

@@ -7,3 +7,4 @@
 - [x] Añadir el logotipo oficial recibido en cucei.png.
 - [x] Incorporar materia: Desarrollo de aplicaciones web en la nube.
 - [x] Preparar configuración de despliegue en Vercel (publicación externa no ejecutada).
+- [x] Cambiar la portada de Sushis especiales en "Un mundo de sabores" por la fotografía recibida.

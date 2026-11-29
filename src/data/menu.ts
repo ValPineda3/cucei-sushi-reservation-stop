@@ -7,6 +7,7 @@ import alitasImage from "@/assets/alitas.jpg";
 import entradasImage from "@/assets/entradas.jpg";
 import bebidasImage from "@/assets/bebidas.jpg";
 import postresImage from "@/assets/postres.jpg";
+import especialesCardImage from "@/assets/sushis-especiales-categoria.png.asset.json";
 
 export const categories = [
   {
@@ -66,6 +67,12 @@ export const categoryImages: Record<CategoryId, string> = {
   entradas: entradasImage,
   bebidas: bebidasImage,
   postres: postresImage,
+};
+
+// Fotografía aportada para la portada de la categoría en el apartado "Un mundo de sabores".
+export const categoryCardImages: Record<CategoryId, string> = {
+  ...categoryImages,
+  especiales: especialesCardImage.url,
 };
 
 export const products: MenuProduct[] = [
