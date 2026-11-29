@@ -36,3 +36,4 @@ use the editor.
 - Use the shared Button variants and global semantic tokens for all restaurant controls and visual styling.
 - Academic edits are temporary UI state until the user supplies definitive content; do not silently persist personal information.
 - Select Nitro's Vercel preset only when VERCEL=1; retain the Cloudflare preset for Lovable to preserve both deployment targets.
+- Bundle the uploaded category cover and academic logo from src/assets with direct component imports so both deployment targets serve them without Lovable-only asset paths.

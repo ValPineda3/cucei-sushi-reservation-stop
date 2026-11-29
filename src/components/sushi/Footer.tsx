@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Brand } from "./Brand";
 import { navigation } from "./Navbar";
 import { restaurant, whatsappLink } from "@/lib/restaurant";
-import cucei from "@/assets/cucei.png.asset.json";
+import cucei from "@/assets/cucei.png";
 
 export function Footer() {
   const [editing, setEditing] = useState(false);
@@ -68,7 +68,7 @@ export function Footer() {
           <div className="mb-5 flex items-start justify-between gap-4">
             <div className="flex items-center gap-4">
               <img
-                src={cucei.url}
+                src={cucei}
                 alt="Logotipo oficial de CUCEI"
                 width={554}
                 height={554}

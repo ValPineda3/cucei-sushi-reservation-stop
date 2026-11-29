@@ -3,13 +3,13 @@ import { ArrowRight, ArrowUpRight, Search, X, MessageCircle } from "lucide-react
 import { Button } from "@/components/ui/button";
 import {
   categories,
-  categoryCardImages,
   categoryImages,
   products,
   type CategoryId,
   type MenuProduct,
 } from "@/data/menu";
 import { filterProducts, productMessage, whatsappLink } from "@/lib/restaurant";
+import especialesCardImage from "@/assets/sushis-especiales-categoria.png";
 
 function ProductCard({ product }: { product: MenuProduct }) {
   return (
@@ -90,7 +90,7 @@ export function FoodMenu() {
             {categories.map((c, i) => (
               <article className="category-card" key={c.id}>
                 <img
-                  src={categoryCardImages[c.id]}
+                  src={c.id === "especiales" ? especialesCardImage : categoryImages[c.id]}
                   alt={c.name}
                   loading="lazy"
                   width={512}

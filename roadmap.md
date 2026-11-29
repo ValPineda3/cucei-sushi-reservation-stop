@@ -9,3 +9,4 @@
 - [x] Preparar configuración de despliegue en Vercel (publicación externa no ejecutada).
 - [x] Cambiar la portada de Sushis especiales en "Un mundo de sabores" por la fotografía recibida.
 - [x] Reservación: validar y mostrar tarjeta de confirmación en pantalla, sin abrir WhatsApp, con botón "Nueva reservación".
+- [x] Guardar foto de Sushis especiales y logo CUCEI en src/assets con importaciones directas compatibles con Vercel.
