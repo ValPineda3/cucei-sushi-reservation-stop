@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep the restaurant as a single scrolling index route with section anchors because the brief explicitly requests one long page.
+- Store the complete typed catalog separately from presentation and centralize reservation validation and WhatsApp message generation so prices and business rules remain testable.
+- Send reservation requests to WhatsApp only; do not persist submissions or claim confirmation without a restaurant response.
+- Use the shared Button variants and global semantic tokens for all restaurant controls and visual styling.
+- Academic edits are temporary UI state until the user supplies definitive content; do not silently persist personal information.
+- Select Nitro's Vercel preset only when VERCEL=1; retain the Cloudflare preset for Lovable to preserve both deployment targets.
