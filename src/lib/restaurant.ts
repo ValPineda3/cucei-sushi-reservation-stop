@@ -75,3 +75,23 @@ export function validateReservation(
 export function reservationMessage(data: ReservationData) {
   return `Hola, Sushi Stop. Quisiera solicitar una reservación.\n\nNombre: ${data.name}\nTeléfono: ${data.phone}\nCorreo: ${data.email}\nFecha: ${data.date}\nHora: ${data.time}\nPersonas: ${data.people}\nComentarios: ${data.comments.trim() || "Sin comentarios"}\n\nQuedo pendiente de su confirmación. ¡Gracias!`;
 }
+export function formatReservationDate(date: string) {
+  const parsed = new Date(`${date}T12:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) return date;
+  const text = new Intl.DateTimeFormat("es-MX", {
+    timeZone: "UTC",
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(parsed);
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+export function formatReservationTime(time: string) {
+  const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);
+  if (!match) return time;
+  const hour = Number(match[1]);
+  const suffix = hour >= 12 ? "p. m." : "a. m.";
+  const display = hour % 12 === 0 ? 12 : hour % 12;
+  return `${display}:${match[2]} ${suffix}`;
+}

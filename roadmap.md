@@ -8,3 +8,4 @@
 - [x] Incorporar materia: Desarrollo de aplicaciones web en la nube.
 - [x] Preparar configuración de despliegue en Vercel (publicación externa no ejecutada).
 - [x] Cambiar la portada de Sushis especiales en "Un mundo de sabores" por la fotografía recibida.
+- [x] Reservación: validar y mostrar tarjeta de confirmación en pantalla, sin abrir WhatsApp, con botón "Nueva reservación".

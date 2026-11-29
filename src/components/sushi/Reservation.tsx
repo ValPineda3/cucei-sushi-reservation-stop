@@ -1,18 +1,25 @@
 import { useEffect, useState, type FormEvent } from "react";
 import {
-  ArrowUpRight,
   CalendarDays,
+  CheckCircle2,
   Clock,
   MessageCircle,
+  Send,
   Users,
-  CheckCircle2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+import {
+  formatReservationDate,
+  formatReservationTime,
   localToday,
-  reservationMessage,
   validateReservation,
-  whatsappLink,
   type ReservationData,
   type ReservationErrors,
 } from "@/lib/restaurant";
@@ -35,7 +42,6 @@ export function Reservation() {
   const update = (key: keyof ReservationData, value: string) => {
     setData((prev) => ({ ...prev, [key]: value }));
     setErrors((prev) => ({ ...prev, [key]: "" }));
-    setSummary(null);
   };
   const submit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -43,8 +49,13 @@ export function Reservation() {
     setErrors(next);
     if (Object.keys(next).length) return;
     setSummary({ ...data });
-    window.open(whatsappLink(reservationMessage(data)), "_blank", "noopener,noreferrer");
   };
+  const startOver = () => {
+    setSummary(null);
+    setData(initial);
+    setErrors({});
+  };
+  const errorCount = Object.keys(errors).filter((k) => errors[k as keyof ReservationErrors]).length;
   const field = (
     key: keyof ReservationData,
     label: string,
@@ -98,7 +109,7 @@ export function Reservation() {
             </p>
             <p className="flex items-center gap-3">
               <MessageCircle size={17} className="text-gold" />
-              Confirmación directamente por WhatsApp
+              Confirmación directa con el restaurante
             </p>
           </div>
           <p className="section-copy mt-9 max-w-sm border-t border-border pt-6">
@@ -170,44 +181,70 @@ export function Reservation() {
               onChange={(e) => update("comments", e.target.value)}
             />
           </div>
+          {errorCount > 0 && (
+            <p role="alert" className="field-error sm:col-span-2">
+              Revisa {errorCount === 1 ? "el campo marcado" : `los ${errorCount} campos marcados`}
+              para poder enviar tu solicitud.
+            </p>
+          )}
           <Button variant="restaurant" size="restaurant" type="submit" className="sm:col-span-2">
-            <MessageCircle size={16} /> SOLICITAR POR WHATSAPP <ArrowUpRight />
+            <Send size={16} /> ENVIAR SOLICITUD
           </Button>
           <p className="text-center text-[10px] text-muted-foreground sm:col-span-2">
             La solicitud queda pendiente de confirmación del restaurante.
           </p>
-          {summary && (
-            <div role="status" className="border border-gold/40 p-5 sm:col-span-2">
-              <p className="flex items-center gap-2 text-sm text-gold">
-                <CheckCircle2 size={18} /> Solicitud preparada, no confirmada
-              </p>
-              <p className="mt-3 text-xs leading-6 text-muted-foreground">
-                {summary.name} · {summary.date} · {summary.time}
-                <br />
-                <Users className="mr-1 inline" size={13} />
-                {summary.people} personas · {summary.phone}
-                <br />
-                {summary.email}
-                {summary.comments && (
-                  <>
-                    <br />
-                    {summary.comments}
-                  </>
-                )}
-              </p>
-              <Button asChild variant="link" className="mt-3 h-auto px-0 text-gold">
-                <a
-                  href={whatsappLink(reservationMessage(summary))}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Abrir solicitud en WhatsApp <ArrowUpRight />
-                </a>
-              </Button>
-            </div>
-          )}
         </form>
       </div>
+      <Dialog open={Boolean(summary)} onOpenChange={(open) => !open && startOver()}>
+        <DialogContent className="reservation-modal">
+          <DialogHeader className="items-center text-center">
+            <span className="modal-check" aria-hidden="true">
+              <CheckCircle2 size={24} />
+            </span>
+            <p className="eyebrow">SOLICITUD REGISTRADA</p>
+            <DialogTitle className="modal-title">
+              Gracias, {summary?.name.trim().split(/\s+/)[0] || "por tu solicitud"}.
+            </DialogTitle>
+            <DialogDescription className="modal-note">
+              Tuvimos tu solicitud. Queda pendiente de confirmación del restaurante, que verificará
+              la disponibilidad de la mesa.
+            </DialogDescription>
+          </DialogHeader>
+          <dl className="summary-grid">
+            <div className="summary-wide">
+              <dt>Nombre</dt>
+              <dd>{summary?.name}</dd>
+            </div>
+            <div className="summary-wide">
+              <dt>Fecha</dt>
+              <dd>{summary ? formatReservationDate(summary.date) : ""}</dd>
+            </div>
+            <div>
+              <dt>Personas</dt>
+              <dd>
+                <Users className="mr-1 inline text-gold" size={13} aria-hidden="true" />
+                {summary?.people}
+              </dd>
+            </div>
+            <div>
+              <dt>Hora</dt>
+              <dd>{summary ? formatReservationTime(summary.time) : ""}</dd>
+            </div>
+          </dl>
+          <p className="summary-extra">
+            {summary?.phone} · {summary?.email}
+            {summary?.comments.trim() ? (
+              <>
+                <br />
+                Comentarios: {summary.comments.trim()}
+              </>
+            ) : null}
+          </p>
+          <Button variant="restaurant" size="restaurant" className="w-full" onClick={startOver}>
+            NUEVA RESERVACIÓN
+          </Button>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

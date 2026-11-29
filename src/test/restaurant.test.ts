@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { products } from "@/data/menu";
 import {
   filterProducts,
+  formatReservationDate,
+  formatReservationTime,
   productMessage,
   restaurant,
   reservationMessage,
@@ -160,6 +162,13 @@ describe("Solicitudes de reservación", () => {
   it("requiere al menos una persona entera", () => {
     expect(validateReservation({ ...valid, people: "0" }, "2026-11-29").people).toBeTruthy();
     expect(validateReservation({ ...valid, people: "1.5" }, "2026-11-29").people).toBeTruthy();
+  });
+  it("muestra la fecha y la hora en formato legible para la tarjeta de confirmación", () => {
+    expect(formatReservationDate("2026-12-01")).toBe("Martes, 1 de diciembre de 2026");
+    expect(formatReservationTime("14:00")).toBe("2:00 p. m.");
+    expect(formatReservationTime("22:00")).toBe("10:00 p. m.");
+    expect(formatReservationTime("00:30")).toBe("12:30 a. m.");
+    expect(formatReservationTime("19:30")).toBe("7:30 p. m.");
   });
   it("prepara todos los datos y mantiene pendiente la confirmación", () => {
     const text = new URL(whatsappLink(reservationMessage(valid))).searchParams.get("text");

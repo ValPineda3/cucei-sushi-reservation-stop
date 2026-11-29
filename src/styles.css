@@ -561,6 +561,90 @@ textarea {
   font-size: 11px;
   margin-top: 5px;
 }
+.reservation-modal {
+  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 470px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding: 34px 30px 26px;
+  border: 1px solid color-mix(in oklab, var(--gold) 40%, transparent);
+  background: var(--background);
+  box-shadow: var(--shadow-soft);
+}
+.reservation-modal > button:last-child {
+  color: var(--gold);
+  opacity: 0.55;
+}
+.reservation-modal > button:last-child:hover {
+  opacity: 1;
+}
+.modal-check {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 6px;
+  border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--gold) 10%, transparent);
+  color: var(--gold);
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: 0;
+}
+.modal-note {
+  font-size: 12px;
+  line-height: 1.7;
+}
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  border: 1px solid var(--border);
+  background: var(--border);
+}
+.summary-grid > div {
+  padding: 12px 14px;
+  background: var(--deep);
+}
+.summary-wide {
+  grid-column: span 2;
+}
+.summary-grid dt {
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.summary-grid dd {
+  margin-top: 5px;
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--foreground);
+  overflow-wrap: anywhere;
+}
+.summary-extra {
+  font-size: 11px;
+  line-height: 1.8;
+  text-align: center;
+  color: var(--muted-foreground);
+}
+@media (max-width: 520px) {
+  .reservation-modal {
+    padding: 26px 18px 20px;
+  }
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .summary-wide {
+    grid-column: auto;
+  }
+}
 .contact-map {
   width: 100%;
   height: 360px;
